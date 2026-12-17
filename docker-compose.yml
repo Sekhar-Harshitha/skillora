@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: skillora_pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skillora
+      POSTGRES_PASSWORD: skillora_enterprise_pw
+      POSTGRES_DB: skillora_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - skillora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillora -d skillora_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  skillora_pgdata:
